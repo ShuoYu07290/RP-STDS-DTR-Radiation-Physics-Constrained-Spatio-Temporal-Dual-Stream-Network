@@ -55,5 +55,9 @@ The FLOPs and inference time reported in the manuscript refer to a single candid
 
 The training entry point refers to project-specific dataset, attention, residual-block, pruning, configuration, and checkpoint modules through the `rp_stds_dtr` imports shown in the source files. Those integrations are required to run the full training workflow.
 
+## Evaluation unit and field-of-view visibility
+
+In group-target sequences, an object may leave the sensor's field of view for part of its trajectory. Accuracy is computed from the final classification of each valid target trajectory. Weighted F1 is computed from frame-level target instances with valid visibility and class labels; instances outside the field of view are excluded. A trajectory can therefore contribute one decision to Accuracy but a varying number of visible instances to weighted F1. The two metrics use different evaluation units and denominators.
+
 ## Data Note
 It is worth noting that: the background data in semi-physical simulation dataset used in this paper is a publicly available dataset, based on “li yi ran. Space based target simulation dataset[DS/OL]. V1. Science Data Bank, 2024[2026-11-20]. https://doi.org/10.57760/sciencedb.space.02112. DOI:10.57760/sciencedb.space.02112.”
